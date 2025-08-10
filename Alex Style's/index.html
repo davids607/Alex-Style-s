@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Style's Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Link to external CSS file -->
+</head>
+<body>
+    <header>
+        <h1>Welcome to Alex Style's Portfolio</h1>
+    </header>
+
+    <!-- Add navigation with tooltips -->
+    <nav>
+        <ul>
+            <li><a href="#about-me" title="Learn more about Alex">About Me</a></li>
+            <li><a href="#portfolio" title="View Alex's projects">Portfolio</a></li>
+            <li><a href="#contact" title="Get in touch with Alex">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="about-me">
+        <h2>About Me</h2>
+        <p>Placeholder for a brief introduction to Alex's background and skills.</p>
+    </section>
+
+    <section id="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <a href="#project1">Project 1</a>
+            </div>
+            <div class="portfolio-item">
+                <a href="#project2">Project 2</a>
+            </div>
+            <div class="portfolio-item">
+                <a href="#project3">Project 3</a>
+            </div>
+            <!-- Add more project placeholders as needed -->
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <form action="#" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <!-- Modal Structure -->
+    <div id="project-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Project Title</h2>
+            <p id="modal-description">Detailed project description goes here.</p>
+        </div>
+    </div>
+
+    <script src="js/scripts.js"></script>
+    <!-- Link to external JavaScript file -->
+    <script>
+        // JavaScript for Modal Functionality
+        function openModal(title, description) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-description').innerText = description;
+            document.getElementById('project-modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').style.display = 'none';
+        }
+
+        // Example: Attach event listeners to portfolio items
+        document.querySelectorAll('.portfolio-item a').forEach(item => {
+            item.addEventListener('click', function(event) {
+                event.preventDefault();
+                openModal('Project Title', 'This is a detailed description of the project.');
+            });
+        });
+    </script>
+</body>
+</html>
